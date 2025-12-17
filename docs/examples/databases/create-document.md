@@ -1,20 +1,25 @@
 using Appwrite;
-using Appwrite.Services;
 using Appwrite.Models;
-using Appwrite.Enums;
-using Appwrite.Enums;
-using Appwrite.Enums;
-using Appwrite.Enums;
+using Appwrite.Services;
 
-var client = new Client()
-    .SetEndPoint("https://cloud.appwrite.io/v1") // Your API Endpoint
-    .SetProject("5df5acd0d48c2") // Your project ID
-    .SetKey("919c2d18fb5d4...a2ae413da83346ad2"); // Your secret API key
+Client client = new Client()
+    .SetEndPoint("https://<REGION>.cloud.appwrite.io/v1") // Your API Endpoint
+    .SetProject("<YOUR_PROJECT_ID>") // Your project ID
+    .SetSession(""); // The user session to authenticate with
 
-var databases = new Databases(client);
+Databases databases = new Databases(client);
 
 Document result = await databases.CreateDocument(
-    databaseId: "[DATABASE_ID]",
-    collectionId: "[COLLECTION_ID]",
-    documentId: "[DOCUMENT_ID]",
-    data: [object]);
+    databaseId: "<DATABASE_ID>",
+    collectionId: "<COLLECTION_ID>",
+    documentId: "<DOCUMENT_ID>",
+    data: new {
+        username = "walter.obrien",
+        email = "walter.obrien@example.com",
+        fullName = "Walter O'Brien",
+        age = 30,
+        isAdmin = false
+    },
+    permissions: new List<string> { Permission.Read(Role.Any()) }, // optional
+    transactionId: "<TRANSACTION_ID>" // optional
+);

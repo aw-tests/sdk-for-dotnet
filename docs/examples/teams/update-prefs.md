@@ -1,16 +1,15 @@
 using Appwrite;
-using Appwrite.Services;
 using Appwrite.Models;
-using Appwrite.Enums;
-using Appwrite.Enums;
+using Appwrite.Services;
 
-var client = new Client()
-    .SetEndPoint("https://cloud.appwrite.io/v1") // Your API Endpoint
-    .SetProject("5df5acd0d48c2") // Your project ID
-    .SetJWT("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ..."); // Your secret JSON Web Token
+Client client = new Client()
+    .SetEndPoint("https://<REGION>.cloud.appwrite.io/v1") // Your API Endpoint
+    .SetProject("<YOUR_PROJECT_ID>") // Your project ID
+    .SetSession(""); // The user session to authenticate with
 
-var teams = new Teams(client);
+Teams teams = new Teams(client);
 
 Preferences result = await teams.UpdatePrefs(
-    teamId: "[TEAM_ID]",
-    prefs: [object]);
+    teamId: "<TEAM_ID>",
+    prefs: [object]
+);

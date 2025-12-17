@@ -1,16 +1,20 @@
 using Appwrite;
-using Appwrite.Services;
 using Appwrite.Models;
-using Appwrite.Enums;
-using Appwrite.Enums;
+using Appwrite.Services;
 
-var client = new Client()
-    .SetEndPoint("https://cloud.appwrite.io/v1") // Your API Endpoint
-    .SetProject("5df5acd0d48c2") // Your project ID
-    .SetKey("919c2d18fb5d4...a2ae413da83346ad2"); // Your secret API key
+Client client = new Client()
+    .SetEndPoint("https://<REGION>.cloud.appwrite.io/v1") // Your API Endpoint
+    .SetProject("<YOUR_PROJECT_ID>") // Your project ID
+    .SetSession(""); // The user session to authenticate with
 
-var teams = new Teams(client);
+Teams teams = new Teams(client);
 
 Membership result = await teams.CreateMembership(
-    teamId: "[TEAM_ID]",
-    roles: new List<string> {});
+    teamId: "<TEAM_ID>",
+    roles: new List<string>(),
+    email: "email@example.com", // optional
+    userId: "<USER_ID>", // optional
+    phone: "+12065550100", // optional
+    url: "https://example.com", // optional
+    name: "<NAME>" // optional
+);
